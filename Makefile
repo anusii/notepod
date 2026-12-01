@@ -218,6 +218,9 @@ sinstall:
 #
 # 20261008 gjw Skip the upload when the stable channel already carries
 # this version, reporting the revision it is published as.
+#
+# 20261201 gjw Report the version and revision on the stable channel
+# before uploading, so the change is visible.
 
 SNAP_FILE = installers/ARCHIVE/$(APP)_$(VER)_amd64.snap
 SNAP_STABLE = snapcraft status $(APP) | awk '$$3 == "stable" { print $$4, $$5 }'
@@ -225,8 +228,9 @@ SNAP_STABLE = snapcraft status $(APP) | awk '$$3 == "stable" { print $$4, $$5 }'
 .PHONY: snapstore
 snapstore:
 	@set -- $$($(SNAP_STABLE)); \
+	echo "Snap Store $(APP) stable: version $${1:-none}, revision $${2:-none}"; \
 	if [ "$$1" = "$(VER)" ]; then \
-	  echo "Snap Store $(APP) stable already at version $$1, revision $$2."; \
+	  echo "Already at version $(VER), nothing to upload."; \
 	  exit 0; \
 	fi; \
 	if [ ! -f $(SNAP_FILE) ]; then \
