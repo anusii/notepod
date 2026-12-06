@@ -28,8 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:solidui/solidui.dart' show SolidInviteOthersConfig;
 
 const String applicationRepo = 'https://github.com/anusii/notepod';

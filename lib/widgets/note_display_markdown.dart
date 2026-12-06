@@ -25,10 +25,10 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:markdown_widget/markdown_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
+import 'package:notepod/widgets/legacy_material.dart';
 import 'package:notepod/widgets/markdown_theme.dart';
 
 // Displays note content with MarkdownBlock(). The optional [context] lets
@@ -45,7 +45,9 @@ Container noteDisplayMarkdown(
     alignment: Alignment.topLeft,
     padding: const EdgeInsets.all(10),
     // child: SingleChildScrollView(child: MarkdownBlock(data: data))),
-    child: MarkdownBlock(data: data, config: config, selectable: true),
+    child: legacyMaterial(
+      MarkdownBlock(data: data, config: config, selectable: true),
+    ),
   );
   // 20250717 jm Alt method retained for reference
   // MarkdownParse(

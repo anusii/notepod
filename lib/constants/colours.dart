@@ -29,7 +29,7 @@ library;
 
 /// Colour contants for the app.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Ideally name constants by function.
 

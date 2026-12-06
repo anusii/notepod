@@ -8,12 +8,12 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:emacs_text_field/emacs_text_field.dart';
 import 'package:markdown_toolbar/markdown_toolbar.dart';
 import 'package:markdown_widget/markdown_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
+import 'package:notepod/widgets/legacy_material.dart';
 import 'package:notepod/widgets/markdown_theme.dart';
 
 Widget markdownEditor(
@@ -26,7 +26,7 @@ Widget markdownEditor(
   final cs = Theme.of(context).colorScheme;
   final markdownConfig = markdownConfigForContext(context);
 
-  return Padding(
+  final editor = Padding(
     padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
     child: preview
         ? Container(
@@ -89,4 +89,6 @@ Widget markdownEditor(
             ],
           ),
   );
+
+  return legacyMaterial(editor);
 }

@@ -24,7 +24,7 @@
 /// Authors: Jess Moore
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:notepod/widgets/show_access_metadata.dart';
 import 'package:notepod/widgets/show_date_metadata.dart';

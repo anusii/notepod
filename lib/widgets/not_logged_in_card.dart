@@ -25,8 +25,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:solidui/solidui.dart' show SolidLoginRequiredDialog;
 
 /// A friendly placeholder shown on note list screens when the user is

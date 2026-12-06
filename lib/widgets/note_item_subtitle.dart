@@ -22,7 +22,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:notepod/models/note.dart';
 import 'package:notepod/utils/misc.dart';
